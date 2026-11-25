@@ -6,7 +6,8 @@
       "telemetry_property": {
         "slug": "router",
         "name": "Trade8:Router Telemetry"
-      }
+      },
+      "exposure": "internal"
     }
   ]
 }
