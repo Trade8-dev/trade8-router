@@ -3,16 +3,16 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Trade8:Router
 // SPDX-License-Identifier: Apache-2.0
 
-//! Trade8:Router admin UI - RFW pages + data endpoints.
+//! Trade8:Router admin UI - SDUI pages + data endpoints.
 //!
 //! Secrets (credentials_ref) are never displayed - only their existence.
 
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
 use axum::Json;
-use sentin8::rfw::page::AdminPage;
-use sentin8::rfw::response::AdminUiResponse;
-use sentin8::rfw::widget::*;
+use sentin8::sdui::page::AdminPage;
+use sentin8::sdui::response::AdminUiResponse;
+use sentin8::sdui::widget::*;
 
 use crate::RouterState;
 
@@ -34,8 +34,8 @@ fn col(key: &str, label: &str) -> WidgetDataTableColumn {
         format: None,
     }
 }
-fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
-    RemoteWidget::DataTable(WidgetDataTable {
+fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> SduiWidget {
+    SduiWidget::DataTable(WidgetDataTable {
         columns,
         data_endpoint: endpoint.into(),
         sortable: true,
@@ -46,11 +46,11 @@ fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
         row_actions: vec![],
     })
 }
-fn card(title: &str, body: &str) -> RemoteWidget {
-    RemoteWidget::Card(WidgetCard {
+fn card(title: &str, body: &str) -> SduiWidget {
+    SduiWidget::Card(WidgetCard {
         title: Some(title.into()),
         subtitle: None,
-        children: vec![RemoteWidget::Text(WidgetText {
+        children: vec![SduiWidget::Text(WidgetText {
             text: body.into(),
             text_type: WidgetTextType::Body,
             align: TextAlign::Left,
@@ -63,7 +63,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     get,
     path = "/v1/admin/ui/{page}",
     responses(
-        (status = 200, description = "OK", body = sentin8::rfw::AdminUiResponse),
+        (status = 200, description = "OK", body = sentin8::sdui::AdminUiResponse),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Forbidden"),
     ),
@@ -71,7 +71,7 @@ fn card(title: &str, body: &str) -> RemoteWidget {
     tag = "trade8-admin",
 )]
 
-/// `GET /v1/admin/ui/{page}` - RFW definitions.
+/// `GET /v1/admin/ui/{page}` - SDUI definitions.
 pub async fn get_admin_ui(
     State(_st): State<std::sync::Arc<RouterState>>,
     headers: HeaderMap,
@@ -329,7 +329,7 @@ pub async fn admin_fees(
     tag = "trade8-admin",
 )]
 
-/// `POST /v1/admin/sessions/{id}/reset` - RFW POST-alias reset.
+/// `POST /v1/admin/sessions/{id}/reset` - SDUI POST-alias reset.
 pub async fn admin_reset_session(
     State(st): State<std::sync::Arc<RouterState>>,
     headers: HeaderMap,

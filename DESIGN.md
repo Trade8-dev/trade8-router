@@ -206,7 +206,7 @@ erDiagram
 |---|---|
 | `POST /v1/internal/executions/{destination}` | `trade8:router:executions:report` |
 
-### Admin (RFW `GET /v1/admin/ui/{page}`)
+### Admin (SDUI `GET /v1/admin/ui/{page}`)
 
 | Page | Data endpoint |
 |---|---|

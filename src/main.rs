@@ -55,7 +55,7 @@ fn extend_router(
             "/v1/internal/executions/{destination}",
             post(report_execution),
         )
-        // Admin RFW pages.
+        // Admin SDUI pages.
         .route("/v1/admin/ui/{*page}", get(admin_ui::get_admin_ui))
         // ── Shield policy-admin API (shared
         // implementation; handlers generic over this state via HasPolicyAdmin).

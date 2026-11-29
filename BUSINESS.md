@@ -33,7 +33,7 @@
 | Wire journal | Every outbound/inbound message stored, retention-purged |
 | Session ops wall | Live session states, sequence resets, heartbeat status |
 | Shadow mode | Full render/journal pipeline without sending (testing/parity) |
-| Admin workspace | RFW pages: sessions, journal, fees |
+| Admin workspace | SDUI pages: sessions, journal, fees |
 
 ### What the service does NOT own (business boundary)
 
